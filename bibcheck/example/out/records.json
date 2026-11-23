@@ -1,0 +1,408 @@
+{
+ "li2023blip": [
+  {
+   "source": "dblp",
+   "url": "https://dblp.org/rec/conf/icml/0008LSH23",
+   "kind": "conference",
+   "title": "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models.",
+   "authors": [
+    "Junnan Li",
+    "Dongxu Li",
+    "Silvio Savarese",
+    "Steven C. H. Hoi"
+   ],
+   "author_count": 4,
+   "venue": "ICML",
+   "year": "2023",
+   "volume": "",
+   "number": "",
+   "pages": "19730-19742",
+   "doi": "",
+   "published_as": "",
+   "quote": ""
+  },
+  {
+   "source": "dblp",
+   "url": "https://dblp.org/rec/journals/corr/abs-2301-12597",
+   "kind": "preprint",
+   "title": "BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models.",
+   "authors": [
+    "Junnan Li",
+    "Dongxu Li",
+    "Silvio Savarese",
+    "Steven C. H. Hoi"
+   ],
+   "author_count": 4,
+   "venue": "CoRR",
+   "year": "2023",
+   "volume": "abs/2301.12597",
+   "number": "",
+   "pages": "",
+   "doi": "10.48550/ARXIV.2301.12597",
+   "published_as": "",
+   "quote": ""
+  }
+ ],
+ "bossuat2024accurate": [
+  {
+   "source": "dblp",
+   "url": "https://dblp.org/rec/journals/cic/BossuatCMNT25",
+   "kind": "journal",
+   "title": "Accurate and Composable Noise Estimates for CKKS with Application to Exact HE Computation.",
+   "authors": [
+    "Jean-Philippe Bossuat",
+    "Anamaria Costache",
+    "Christian Mouchet",
+    "Lea Nürnberger",
+    "Juan Ramón Troncoso-Pastoriza"
+   ],
+   "author_count": 5,
+   "venue": "IACR Commun. Cryptol.",
+   "year": "2025",
+   "volume": "2",
+   "number": "2",
+   "pages": "8",
+   "doi": "10.62056/A3N5TX4E-",
+   "published_as": "",
+   "quote": ""
+  },
+  {
+   "source": "crossref",
+   "url": "https://doi.org/10.62056/a3n5tx4e-",
+   "kind": "journal",
+   "title": "Accurate and Composable Noise Estimates for CKKS with Application to Exact HE Computation",
+   "authors": [
+    "Jean-Philippe Bossuat",
+    "Anamaria Costache",
+    "Christian Mouchet",
+    "Lea Nürnberger",
+    "Juan Troncoso-Pastoriza"
+   ],
+   "author_count": 5,
+   "venue": "IACR Communications in Cryptology",
+   "year": "2025",
+   "volume": "2",
+   "number": "2",
+   "pages": "",
+   "doi": "10.62056/a3n5tx4e-",
+   "published_as": "",
+   "quote": ""
+  },
+  {
+   "source": "eprint",
+   "url": "https://eprint.iacr.org/2024/853",
+   "kind": "preprint",
+   "title": "Accurate and Composable Noise Estimates for CKKS with Application to Exact HE Computation",
+   "authors": [
+    "Jean-Philippe Bossuat",
+    "Anamaria Costache",
+    "Christian Mouchet",
+    "Lea Nürnberger",
+    "Juan Ramón Troncoso-Pastoriza"
+   ],
+   "author_count": 5,
+   "venue": "Cryptology ePrint Archive",
+   "year": "2024",
+   "volume": "",
+   "number": "",
+   "pages": "",
+   "doi": "",
+   "published_as": "Published by the IACR in CIC 2025",
+   "quote": "Published by the IACR in CIC 2025"
+  },
+  {
+   "source": "openalex",
+   "url": "https://openalex.org/W4412075382",
+   "kind": "journal",
+   "title": "Accurate and Composable Noise Estimates for CKKS with Application to Exact HE Computation",
+   "authors": [
+    "Jean-Philippe Bossuat",
+    "Anamaria Costache",
+    "Christian Mouchet",
+    "Lea Nürnberger",
+    "Juan Ramón Troncoso-Pastoriza"
+   ],
+   "author_count": 5,
+   "venue": "IACR Communications in Cryptology",
+   "year": "2025",
+   "volume": "2",
+   "number": "2",
+   "pages": "",
+   "doi": "10.62056/a3n5tx4e-",
+   "published_as": "",
+   "quote": ""
+  }
+ ],
+ "zhou2024pacmann": [
+  {
+   "source": "dblp",
+   "url": "https://dblp.org/rec/conf/iclr/ZhouSF25",
+   "kind": "conference",
+   "title": "Pacmann: Efficient Private Approximate Nearest Neighbor Search.",
+   "authors": [
+    "Mingxun Zhou",
+    "Elaine Shi",
+    "Giulia Fanti"
+   ],
+   "author_count": 3,
+   "venue": "ICLR",
+   "year": "2025",
+   "volume": "",
+   "number": "",
+   "pages": "",
+   "doi": "",
+   "published_as": "",
+   "quote": ""
+  },
+  {
+   "source": "dblp",
+   "url": "https://dblp.org/rec/journals/iacr/ZhouSF24",
+   "kind": "preprint",
+   "title": "Pacmann: Efficient Private Approximate Nearest Neighbor Search.",
+   "authors": [
+    "Mingxun Zhou",
+    "Elaine Shi",
+    "Giulia Fanti"
+   ],
+   "author_count": 3,
+   "venue": "IACR Cryptol. ePrint Arch.",
+   "year": "2024",
+   "volume": "2024",
+   "number": "",
+   "pages": "1600",
+   "doi": "",
+   "published_as": "",
+   "quote": ""
+  },
+  {
+   "source": "eprint",
+   "url": "https://eprint.iacr.org/2024/1600",
+   "kind": "preprint",
+   "title": "Pacmann: Efficient Private Approximate Nearest Neighbor Search",
+   "authors": [
+    "Mingxun Zhou",
+    "Elaine Shi",
+    "Giulia Fanti"
+   ],
+   "author_count": 3,
+   "venue": "Cryptology ePrint Archive",
+   "year": "2024",
+   "volume": "",
+   "number": "",
+   "pages": "",
+   "doi": "",
+   "published_as": "Published elsewhere. Minor revision. ICLR 2025",
+   "quote": "Published elsewhere. Minor revision. ICLR 2025"
+  },
+  {
+   "source": "openalex",
+   "url": "https://openalex.org/W7141780158",
+   "kind": "conference",
+   "title": "Pacmann: Efficient Private Approximate Nearest Neighbor Search",
+   "authors": [
+    "Mingxun ZHOU",
+    "Elaine Shi",
+    "Giulia C. Fanti"
+   ],
+   "author_count": 3,
+   "venue": "International Conference on Learning Representations",
+   "year": "2025",
+   "volume": "",
+   "number": "",
+   "pages": "",
+   "doi": "",
+   "published_as": "",
+   "quote": ""
+  }
+ ],
+ "ni2022large": [
+  {
+   "source": "dblp",
+   "url": "https://dblp.org/rec/conf/emnlp/Ni0LDAMZLHCY22",
+   "kind": "conference",
+   "title": "Large Dual Encoders Are Generalizable Retrievers.",
+   "authors": [
+    "Jianmo Ni",
+    "Chen Qu",
+    "Jing Lu",
+    "Zhuyun Dai",
+    "Gustavo Hernández Ábrego",
+    "Ji Ma",
+    "Vincent Y. Zhao",
+    "Yi Luan",
+    "Keith B. Hall",
+    "Ming-Wei Chang",
+    "Yinfei Yang"
+   ],
+   "author_count": 11,
+   "venue": "EMNLP",
+   "year": "2022",
+   "volume": "",
+   "number": "",
+   "pages": "9844-9855",
+   "doi": "10.18653/V1/2022.EMNLP-MAIN.669",
+   "published_as": "",
+   "quote": ""
+  },
+  {
+   "source": "dblp",
+   "url": "https://dblp.org/rec/journals/corr/abs-2112-07899",
+   "kind": "preprint",
+   "title": "Large Dual Encoders Are Generalizable Retrievers.",
+   "authors": [
+    "Jianmo Ni",
+    "Chen Qu",
+    "Jing Lu",
+    "Zhuyun Dai",
+    "Gustavo Hernández Ábrego",
+    "Ji Ma",
+    "Vincent Y. Zhao",
+    "Yi Luan",
+    "Keith B. Hall",
+    "Ming-Wei Chang",
+    "Yinfei Yang"
+   ],
+   "author_count": 11,
+   "venue": "CoRR",
+   "year": "2021",
+   "volume": "abs/2112.07899",
+   "number": "",
+   "pages": "",
+   "doi": "10.48550/ARXIV.2112.07899",
+   "published_as": "",
+   "quote": ""
+  },
+  {
+   "source": "crossref",
+   "url": "https://doi.org/10.18653/v1/2022.emnlp-main.669",
+   "kind": "conference",
+   "title": "Large Dual Encoders Are Generalizable Retrievers",
+   "authors": [
+    "Jianmo Ni",
+    "Chen Qu",
+    "Jing Lu",
+    "Zhuyun Dai",
+    "Gustavo Hernandez Abrego",
+    "Ji Ma",
+    "Vincent Zhao",
+    "Yi Luan",
+    "Keith Hall",
+    "Ming-Wei Chang",
+    "Yinfei Yang"
+   ],
+   "author_count": 11,
+   "venue": "Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing",
+   "year": "2022",
+   "volume": "",
+   "number": "",
+   "pages": "9844-9855",
+   "doi": "10.18653/v1/2022.emnlp-main.669",
+   "published_as": "",
+   "quote": ""
+  }
+ ],
+ "johnson2019billion": [
+  {
+   "source": "dblp",
+   "url": "https://dblp.org/rec/journals/tbd/JohnsonDJ21",
+   "kind": "journal",
+   "title": "Billion-Scale Similarity Search with GPUs.",
+   "authors": [
+    "Jeff Johnson",
+    "Matthijs Douze",
+    "Hervé Jégou"
+   ],
+   "author_count": 3,
+   "venue": "IEEE Trans. Big Data",
+   "year": "2021",
+   "volume": "7",
+   "number": "3",
+   "pages": "535-547",
+   "doi": "10.1109/TBDATA.2019.2921572",
+   "published_as": "",
+   "quote": ""
+  },
+  {
+   "source": "dblp",
+   "url": "https://dblp.org/rec/journals/corr/JohnsonDJ17",
+   "kind": "preprint",
+   "title": "Billion-scale similarity search with GPUs.",
+   "authors": [
+    "Jeff Johnson",
+    "Matthijs Douze",
+    "Hervé Jégou"
+   ],
+   "author_count": 3,
+   "venue": "CoRR",
+   "year": "2017",
+   "volume": "abs/1702.08734",
+   "number": "",
+   "pages": "",
+   "doi": "10.48550/ARXIV.1702.08734",
+   "published_as": "",
+   "quote": ""
+  },
+  {
+   "source": "crossref",
+   "url": "https://doi.org/10.1109/tbdata.2019.2921572",
+   "kind": "journal",
+   "title": "Billion-Scale Similarity Search with GPUs",
+   "authors": [
+    "Jeff Johnson",
+    "Matthijs Douze",
+    "Herve Jegou"
+   ],
+   "author_count": 3,
+   "venue": "IEEE Transactions on Big Data",
+   "year": "2021",
+   "volume": "7",
+   "number": "3",
+   "pages": "535-547",
+   "doi": "10.1109/tbdata.2019.2921572",
+   "published_as": "",
+   "quote": ""
+  }
+ ],
+ "jegou2010product": [
+  {
+   "source": "dblp",
+   "url": "https://dblp.org/rec/journals/pami/JegouDS11",
+   "kind": "journal",
+   "title": "Product Quantization for Nearest Neighbor Search.",
+   "authors": [
+    "Hervé Jégou",
+    "Matthijs Douze",
+    "Cordelia Schmid"
+   ],
+   "author_count": 3,
+   "venue": "IEEE Trans. Pattern Anal. Mach. Intell.",
+   "year": "2011",
+   "volume": "33",
+   "number": "1",
+   "pages": "117-128",
+   "doi": "10.1109/TPAMI.2010.57",
+   "published_as": "",
+   "quote": ""
+  },
+  {
+   "source": "crossref",
+   "url": "https://doi.org/10.1109/tpami.2010.57",
+   "kind": "journal",
+   "title": "Product Quantization for Nearest Neighbor Search",
+   "authors": [
+    "H Jégou",
+    "M Douze",
+    "C Schmid"
+   ],
+   "author_count": 3,
+   "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "year": "2011",
+   "volume": "33",
+   "number": "1",
+   "pages": "117-128",
+   "doi": "10.1109/tpami.2010.57",
+   "published_as": "",
+   "quote": ""
+  }
+ ]
+}
