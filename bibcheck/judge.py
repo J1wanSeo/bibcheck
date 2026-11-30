@@ -190,7 +190,8 @@ def bib_pages(s):
 
 def bare_doi(s):
     """DOI without resolver prefix, case kept."""
-    return re.sub(r'^(https?://(dx\.)?doi\.org/|doi:)', '', (s or '').strip(), flags=re.I)
+    # A LaTeX-escaped underscore (\_) in a .bib is the same DOI: compare and look it up without the backslash.
+    return re.sub(r'^(https?://(dx\.)?doi\.org/|doi:\s*)', '', (s or '').strip(), flags=re.I).replace('\\_', '_')
 
 
 def doi_key(s):

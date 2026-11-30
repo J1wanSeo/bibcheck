@@ -2,6 +2,8 @@
 import collections
 import re
 
+from bibcheck.bibparse import mask_comments
+
 STATUSES = ('changes', 'held', 'published', 'unresolved', 'ok', 'skipped', 'unchecked', 'search', 'accepted', 'published_later')
 APPLIED = ('fix', 'add')
 
@@ -168,10 +170,11 @@ def apply(bib_text, verdicts):
     for v in verdicts:
         todo[v.key].append([f for f in v.findings if f.action in APPLIED])
     edits = []
-    for ent in _entries(bib_text):
+    masked = mask_comments(bib_text)   # same offsets; a commented-out line is neither an entry nor a field
+    for ent in _entries(masked):
         queue = todo.get(ent[2])
         if queue:
-            edits += _patch_entry(bib_text, ent, queue.pop(0))
+            edits += _patch_entry(masked, ent, queue.pop(0))
     for s, e, new in sorted(edits, reverse=True):
         bib_text = bib_text[:s] + new + bib_text[e:]
     return bib_text
@@ -193,7 +196,7 @@ h2{font-size:14.5px;margin:0 0 6px;font-family:ui-monospace,Menlo,monospace}.tag
 table{border-collapse:collapse;width:100%%;table-layout:fixed}td,th{border-top:1px solid #eee;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 th{color:#666;font-weight:600;font-size:12px}col.f{width:9%%}col.a{width:8%%}col.v{width:25%%}
 del{background:#fde4df;color:#9a2d16;text-decoration:line-through}ins{background:#dff3ea;color:#0b6e56;text-decoration:none}
-.why{color:#555;margin:4px 0 0;padding-left:18px}.src{font-size:12.5px;color:#444}a{color:#1c4f9c}
+.ttl{margin:0 0 6px;color:#333}.why{color:#555;margin:4px 0 0;padding-left:18px}.src{font-size:12.5px;color:#444}a{color:#1c4f9c}
 </style></head><body><main><h1>bibcheck 리포트</h1><p class="sub">%(total)d개 항목. 초록은 출처가 모두 일치해 fixed.bib에 반영한 값이고, 그 밖의 것은 링크를 열어 직접 판단합니다.</p>
 <div class="chips"><button aria-pressed="true" data-s="">전체 %(total)d</button>%(chips)s</div>
 %(entries)s</main><script>
@@ -203,7 +206,7 @@ document.querySelectorAll('section').forEach(function(s){s.hidden=b.dataset.s&&!
 </script></body></html>'''
 
 
-def to_html(verdicts):
+def to_html(verdicts, titles=None, venue_groups=None):
     """One self-contained HTML page: per entry, the current value struck out next to the proposed one, with every source linked."""
     import html
     esc = lambda s: html.escape(re.sub(r'\s+', ' ', str(s or '')))
@@ -224,6 +227,15 @@ def to_html(verdicts):
         why = ''.join('<li>%s: %s</li>' % (esc(f.field), esc(f.reason)) for f in v.findings if f.reason)
         links = sorted({r.url for r in v.records if getattr(r, 'url', '')})
         recs = '<p class="src">기록: %s</p>' % ' · '.join(link(u, esc(re.sub(r'^https?://', '', u))) for u in links) if links else ''
-        blocks.append('<section class="%s"><h2>%s<span class="tag">%s</span></h2>%s%s%s</section>' % (
-            v.status, esc(v.key), LABELS.get(v.status, esc(v.status)), body, '<ul class="why">%s</ul>' % why if why else '', recs))
-    return PAGE % {'total': len(verdicts), 'chips': chips, 'entries': '\n'.join(blocks)}
+        title = (titles or {}).get(v.key, '')
+        blocks.append('<section class="%s"><h2>%s<span class="tag">%s</span></h2>%s%s%s%s</section>' % (
+            v.status, esc(v.key), LABELS.get(v.status, esc(v.status)), '<p class="ttl">%s</p>' % esc(title) if title else '',
+            body, '<ul class="why">%s</ul>' % why if why else '', recs))
+    extra, groups = '', venue_groups or {}
+    if groups.get('venues'):
+        extra += '<section class="note"><h2>같은 학회·학술지를 여러 표기로 적음</h2><ul class="why">%s</ul></section>' % ''.join(
+            '<li>%s</li>' % esc('; '.join('"%s" (%s)' % (sp, ', '.join(keys)) for sp, keys in g.items())) for g in groups['venues'])
+    if groups.get('duplicates'):
+        extra += '<section class="note"><h2>같은 논문이 여러 키로 들어 있음</h2><ul class="why">%s</ul></section>' % ''.join(
+            '<li>%s</li>' % esc(', '.join(keys)) for keys in groups['duplicates'])
+    return PAGE % {'total': len(verdicts), 'chips': chips, 'entries': '\n'.join(blocks) + extra}

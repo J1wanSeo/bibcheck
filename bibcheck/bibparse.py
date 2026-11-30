@@ -1,6 +1,10 @@
 import re
+def mask_comments(text):
+    """The text with every line that starts with % blanked to spaces of the same length, so offsets stay valid."""
+    return re.sub(r'(?m)^[ \t]*%.*$', lambda m: ' ' * len(m.group(0)), text)
 def parse(text):
-    """Entries of a .bib text: [{'type','key','fields':{name: raw value}}]. Brace-balanced, no macros expanded."""
+    """Entries of a .bib text: [{'type','key','fields':{name: raw value}}]. Brace-balanced, no macros expanded. Lines starting with % are ignored."""
+    text = mask_comments(text)
     out, i, n = [], 0, len(text)
     while True:
         m = re.compile(r'@([A-Za-z]+)\s*\{').search(text, i)

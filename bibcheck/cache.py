@@ -46,6 +46,11 @@ def get(url, data=None, cache_dir=None, headers=None):
         temporary.write_text(body, encoding='utf-8')
         temporary.replace(path)
         return body
+    except urllib.error.HTTPError as error:
+        # 'No such record' is an answer, not a failed lookup: only other errors leave the entry unchecked.
+        if error.code not in (404, 410):
+            FAILED.append(url)
+        return None
     except Exception:
         FAILED.append(url)
         return None

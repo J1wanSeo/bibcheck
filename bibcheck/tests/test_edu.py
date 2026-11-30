@@ -106,3 +106,55 @@ class EduTests(unittest.TestCase):
                 result = edu.search(self.entry)
         self.assertEqual(result, [])
         self.assertIn('web search unavailable', errors.getvalue())
+
+
+class SettleTests(unittest.TestCase):
+    """The model may only point at one of the databases' values, and the page must show it."""
+    def setUp(self):
+        from bibcheck.model import Finding
+        self.entry = {'key': 'k', 'type': 'inproceedings', 'fields': {'title': 'A Secure System', 'author': 'Ada Example', 'year': '2024'}}
+        self.findings = [Finding('pages', '10--20', 'hold', evidence=[('dblp', '10-20', 'u1'), ('crossref', '21-31', 'u2')])]
+        self.page = '<html><body>A Secure System. Pages 21-31, Proceedings 2024.</body></html>'
+
+    def run_settle(self, answer, findings=None):
+        with patch.object(edu, '_fetch', side_effect=lambda *args: self.page), patch.object(edu, '_public', return_value=True):
+            return edu.settle(self.entry, findings or self.findings, runner=lambda prompt: json.dumps([answer]))
+
+    def answer(self, **changes):
+        return dict({'field': 'pages', 'choice': '21-31', 'url': 'https://publisher.example/paper',
+                     'quote': 'A Secure System. Pages 21-31, Proceedings 2024.'}, **changes)
+
+    def test_choice_shown_on_the_publisher_page_is_kept(self):
+        result = self.run_settle(self.answer())
+        self.assertEqual([(r.source, r.pages) for r in result], [('settle', '21-31')])
+
+    def test_value_the_databases_never_gave_is_refused(self):
+        self.assertEqual(self.run_settle(self.answer(choice='40-50')).rejected[0][1], 'not one of the candidates')
+
+    def test_index_page_is_refused(self):
+        self.assertEqual(self.run_settle(self.answer(url='https://dblp.org/rec/x')).rejected[0][1], 'an index, not the publisher')
+
+    def test_quote_without_the_value_is_refused(self):
+        result = self.run_settle(self.answer(quote='A Secure System. Pages'))
+        self.assertEqual((len(result), result.rejected[0][1]), (0, 'value not in the quote'))
+
+    def test_quote_missing_from_the_page_is_refused(self):
+        self.assertEqual(self.run_settle(self.answer(quote='A Secure System, pp. 21-31, invented line')).rejected[0][1], 'quote absent')
+
+    def test_article_number_before_pages_is_not_a_question(self):
+        from bibcheck.model import Finding
+        same = [Finding('pages', '1--13', 'hold', evidence=[('dblp', '88:1-88:13', 'u1'), ('crossref', '1-13', 'u2')])]
+        self.assertEqual(edu.conflicts(same), {})
+        self.assertEqual(len(self.run_settle(self.answer(), same)), 0)
+
+    def test_settled_field_stays_held_in_the_file(self):
+        from bibcheck import cli, report
+        from bibcheck.model import Verdict
+        verdict = cli.with_settled(Verdict('k', 'held', findings=self.findings), self.run_settle(self.answer()))
+        self.assertEqual((verdict.status, verdict.findings[0].action), ('held', 'hold'))
+        bib = '@inproceedings{k,\n  title = {A Secure System},\n  pages = {10--20},\n}\n'
+        self.assertEqual(report.apply(bib, [verdict]), bib)
+
+    def test_short_field_line_is_enough_when_the_page_has_the_title(self):
+        self.assertEqual(len(self.run_settle(self.answer(quote='Pages 21-31'))), 1)
+        self.assertEqual(self.run_settle(self.answer(quote='21')).rejected[0][1], 'quote absent')

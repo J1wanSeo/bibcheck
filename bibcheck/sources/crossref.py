@@ -1,4 +1,5 @@
 """Crossref DOI and title lookups, preserving all matching versions."""
+import re
 from urllib.parse import quote, urlencode
 from ..bibparse import plain, squash
 from ..model import Record, JOURNAL, CONFERENCE, PREPRINT, BOOK, UNKNOWN
@@ -25,7 +26,7 @@ def find(entry):
         return []
     items = []
     if f.get('doi'):
-        doi = f['doi'].removeprefix('https://doi.org/').removeprefix('http://dx.doi.org/')
+        doi = re.sub(r'(?i)^\s*(https?://(dx\.)?doi\.org/|doi:\s*)', '', f['doi']).strip().replace('\\_', '_')
         item = json_get('https://api.crossref.org/works/' + quote(doi, safe='')).get('message')
         if isinstance(item, dict):
             items.append(item)
