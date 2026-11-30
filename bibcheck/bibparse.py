@@ -36,7 +36,10 @@ def parse(text):
             cm = re.compile(r'\s*,?').match(rest, e); p = cm.end()
         out.append({'type': typ, 'key': key.strip(), 'fields': fields})
     return out
+# LaTeX commands that stand for a letter of their own (not an accent on the next letter).
+LETTERS = {'i': 'i', 'j': 'j', 'o': 'o', 'O': 'O', 'l': 'l', 'L': 'L', 'ss': 'ss', 'ae': 'ae', 'AE': 'AE', 'oe': 'oe', 'OE': 'OE', 'aa': 'a', 'AA': 'A'}
 def plain(s):
-    s = re.sub(r'\\[a-zA-Z]+\s*|\\.', '', s or '')
+    s = re.sub(r'\\(%s)(?![a-zA-Z])\s*' % '|'.join(sorted(LETTERS, key=len, reverse=True)), lambda m: LETTERS[m.group(1)], s or '')
+    s = re.sub(r'\\[a-zA-Z]+\s*|\\.', '', s)
     return re.sub(r'[{}$]', '', s)
 def squash(s): return re.sub(r'[^a-z0-9]', '', plain(s).lower())

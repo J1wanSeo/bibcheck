@@ -173,3 +173,13 @@ class JudgeTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class LetterCommandTests(unittest.TestCase):
+    """A name written with a LaTeX letter command is the same name as its plain spelling."""
+    def test_dotless_i_and_slashed_letters(self):
+        from bibcheck import judge
+        same = [(r'Ar{\i}k, Sercan {\"O}', 'Sercan Ö. Arik'), ('Sercan Ö. Arık', 'Sercan O. Arik'), (r'M{\o}ller, Anders', 'Anders Møller'),
+                (r'{\L}ukasz Kaiser', 'Lukasz Kaiser'), (r'Stra{\ss}e, B', 'B Strasse')]
+        for a, b in same:
+            self.assertEqual(judge.family_names(a), judge.family_names(b), (a, b))

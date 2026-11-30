@@ -25,7 +25,9 @@ KIND_OF_TYPE = {'article': JOURNAL, 'inproceedings': CONFERENCE, 'conference': C
 
 def ascii_fold(s):
     """Text with accents folded to ASCII, after LaTeX markup is removed."""
-    return unicodedata.normalize('NFKD', plain(s)).encode('ascii', 'ignore').decode()
+    # Letters that have no accent to strip: without this 'Arık' and 'Arik', 'Møller' and 'Moller' would differ.
+    s = plain(s).translate(str.maketrans({'ı': 'i', 'ȷ': 'j', 'ø': 'o', 'Ø': 'O', 'ł': 'l', 'Ł': 'L', 'ß': 'ss', 'æ': 'ae', 'Æ': 'AE', 'œ': 'oe', 'Œ': 'OE', 'đ': 'd', 'Đ': 'D'}))
+    return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
 
 
 def venue_words(v):
